@@ -1,5 +1,21 @@
 import os
+from google.genai import types
+
 MAX_CHARS = 10000
+
+SCHEMA_get_file_content = types.FunctionDeclaration(
+    name="get_file_content",
+    description="Read content of a file. Will only return the first 10000 characters",
+    parameters=types.Schema(
+        type=types.Type.OBJECT,
+        properties={
+            "file_path": types.Schema(
+                type=types.Type.STRING,
+                description="Path to file that will be read.",
+            ),
+        },
+    ),
+)
 
 def get_file_content(working_directory, file_path):
     try:

@@ -1,4 +1,23 @@
 import os
+from google.genai import types
+
+SCHEMA_write_file = types.FunctionDeclaration(
+    name="write_file",
+    description="Write content to file in a given path. Will overide all the contnt of the file.",
+    parameters=types.Schema(
+        type=types.Type.OBJECT,
+        properties={
+            "file_path": types.Schema(
+                type=types.Type.STRING,
+                description="Path to file which will be updated with the content.",
+            ),
+            "content": types.Schema(
+                type=types.Type.STRING,
+                description="The content that will be written to the file",
+            ),
+        },
+    ),
+)
 
 def write_file(working_directory, file_path, content):
     try:
