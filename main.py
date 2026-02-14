@@ -15,7 +15,7 @@ if api_key == None:
 client = genai.Client(api_key=api_key)
 
 available_functions = AVAILABLE_FUNCTIONS
-system_prompt = BOOT_HELPFUL
+system_prompt = CODE_FIXER
 
 parser = argparse.ArgumentParser(description="fast gemini LLM access script")
 parser.add_argument("user_prompt", type=str, help="User prompt")
