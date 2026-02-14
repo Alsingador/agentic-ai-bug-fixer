@@ -12,3 +12,4 @@ wheels/
 # personal data
 .env
 lorem.txt
+calculator/
